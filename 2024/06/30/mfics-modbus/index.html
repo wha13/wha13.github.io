@@ -6,18 +6,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-    <meta name="description" content="Before all今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;https:&#x2F;&#x2F;github.com&#x2F;William957-web&#x2F;modbus_weather_station_lab   References:https:&#x2F;&#x2F;www.csimn.com&#x2F;CSI_pages&#x2F;Modbus101.html   https">
+    <meta name="description" content="Before all今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;https:&#x2F;&#x2F;github.com&#x2F;whale120tw&#x2F;modbus_weather_station_lab   References:https:&#x2F;&#x2F;www.csimn.com&#x2F;CSI_pages&#x2F;Modbus101.html   https:&#x2F;&#x2F;p">
 <meta property="og:type" content="article">
 <meta property="og:title" content="初探 ICS Security - Modbus">
 <meta property="og:url" content="http://wha13.github.io/2024/06/30/mfics-modbus/index.html">
 <meta property="og:site_name" content="Whale120&#39;s Blog">
-<meta property="og:description" content="Before all今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;https:&#x2F;&#x2F;github.com&#x2F;William957-web&#x2F;modbus_weather_station_lab   References:https:&#x2F;&#x2F;www.csimn.com&#x2F;CSI_pages&#x2F;Modbus101.html   https">
+<meta property="og:description" content="Before all今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;https:&#x2F;&#x2F;github.com&#x2F;whale120tw&#x2F;modbus_weather_station_lab   References:https:&#x2F;&#x2F;www.csimn.com&#x2F;CSI_pages&#x2F;Modbus101.html   https:&#x2F;&#x2F;p">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://hackmd.io/_uploads/rJT3qkkvA.png">
 <meta property="og:image" content="https://hackmd.io/_uploads/SJER_lJwA.png">
 <meta property="og:image" content="https://hackmd.io/_uploads/ryGlKx1wA.png">
 <meta property="article:published_time" content="2024-06-30T22:08:08.000Z">
-<meta property="article:modified_time" content="2026-08-02T14:34:32.605Z">
+<meta property="article:modified_time" content="2026-12-11T02:04:26.876Z">
 <meta property="article:author" content="William Lin">
 <meta property="article:tag" content="OT">
 <meta property="article:tag" content="ICS">
@@ -182,7 +182,7 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <h2 id="Before-all"><a href="#Before-all" class="headerlink" title="Before all"></a>Before all</h2><p>今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;<br><a target="_blank" rel="noopener" href="https://github.com/William957-web/modbus_weather_station_lab">https://github.com/William957-web/modbus_weather_station_lab</a>  </p>
+    <h2 id="Before-all"><a href="#Before-all" class="headerlink" title="Before all"></a>Before all</h2><p>今天心血來潮研究了一下工業控制和Modbusㄉ東西，最後在github上寫了個小專案，歡迎來玩玩 &gt;&lt;<br><a target="_blank" rel="noopener" href="https://github.com/whale120tw/modbus_weather_station_lab">https://github.com/whale120tw/modbus_weather_station_lab</a>  </p>
 <p><strong>References:</strong><br><a target="_blank" rel="noopener" href="https://www.csimn.com/CSI_pages/Modbus101.html">https://www.csimn.com/CSI_pages&#x2F;Modbus101.html</a>  </p>
 <p><a target="_blank" rel="noopener" href="https://pymodbus.readthedocs.io/en/latest/source/client.html">https://pymodbus.readthedocs.io/en/latest/source/client.html</a>  </p>
 <p>P.S. TryHackMe上面的 Attacking ICS Plant系列推薦去打打看  </p>
@@ -253,7 +253,7 @@
 </ul>
 <p>傳遞時封包列起來會像這樣：<br>(Read Holding Registers)<br><img src="https://hackmd.io/_uploads/SJER_lJwA.png" alt="image"><br>(Write Single Holding Register)<br><img src="https://hackmd.io/_uploads/ryGlKx1wA.png" alt="image">  </p>
 <p>會看到有個 Func 的選項，就是丟出去的 function code，modbus段就是丟出去的參數們  </p>
-<h3 id="Python-Implementation"><a href="#Python-Implementation" class="headerlink" title="Python Implementation"></a>Python Implementation</h3><p>以我做的 <a target="_blank" rel="noopener" href="https://github.com/William957-web/modbus_weather_station_lab">lab</a> 為範例  </p>
+<h3 id="Python-Implementation"><a href="#Python-Implementation" class="headerlink" title="Python Implementation"></a>Python Implementation</h3><p>以我做的 <a target="_blank" rel="noopener" href="https://github.com/whale120tw/modbus_weather_station_lab">lab</a> 為範例  </p>
 <p>安裝 python modbus 庫，就包含server端跟client端ㄌ  </p>
 <figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip3 install pymodbus==<span class="number">2.5</span><span class="number">.2</span></span><br></pre></td></tr></table></figure>
 <p>p.s. 以前版本限制沒那麼多，我是用這個  </p>

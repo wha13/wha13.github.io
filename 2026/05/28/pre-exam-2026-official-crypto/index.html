@@ -6,12 +6,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-    <meta name="description" content="Before all完整題目可以從: https:&#x2F;&#x2F;github.com&#x2F;William957-web&#x2F;My-CTF-Challenges&#x2F;tree&#x2F;main&#x2F;AIS3-Pre-Exam&#x2F;2026&#x2F;crypto 下載   整體而言這次題目 code base 和解題腳本都偏大，要了解細節建議對照著 Github 看。   預期難度(由易到難)EasyWEB &lt; EasyJWT &lt; E">
+    <meta name="description" content="Before all完整題目可以從: https:&#x2F;&#x2F;github.com&#x2F;whale120tw&#x2F;My-CTF-Challenges&#x2F;tree&#x2F;main&#x2F;AIS3-Pre-Exam&#x2F;2026&#x2F;crypto 下載   整體而言這次題目 code base 和解題腳本都偏大，要了解細節建議對照著 Github 看。   預期難度(由易到難)EasyWEB &lt; EasyJWT &lt; EasyZ">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026 AIS3 Pre Exam Official Writeup - Crypto">
 <meta property="og:url" content="http://wha13.github.io/2026/05/28/pre-exam-2026-official-crypto/index.html">
 <meta property="og:site_name" content="Whale120&#39;s Blog">
-<meta property="og:description" content="Before all完整題目可以從: https:&#x2F;&#x2F;github.com&#x2F;William957-web&#x2F;My-CTF-Challenges&#x2F;tree&#x2F;main&#x2F;AIS3-Pre-Exam&#x2F;2026&#x2F;crypto 下載   整體而言這次題目 code base 和解題腳本都偏大，要了解細節建議對照著 Github 看。   預期難度(由易到難)EasyWEB &lt; EasyJWT &lt; E">
+<meta property="og:description" content="Before all完整題目可以從: https:&#x2F;&#x2F;github.com&#x2F;whale120tw&#x2F;My-CTF-Challenges&#x2F;tree&#x2F;main&#x2F;AIS3-Pre-Exam&#x2F;2026&#x2F;crypto 下載   整體而言這次題目 code base 和解題腳本都偏大，要了解細節建議對照著 Github 看。   預期難度(由易到難)EasyWEB &lt; EasyJWT &lt; EasyZ">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://hackmd.io/_uploads/SJS5xUdkzl.png">
 <meta property="og:image" content="https://hackmd.io/_uploads/ryTnkM4efl.png">
@@ -20,13 +20,13 @@
 <meta property="og:image" content="https://hackmd.io/_uploads/S1ikDf7gfg.png">
 <meta property="og:image" content="https://hackmd.io/_uploads/SJDtDzQlzl.png">
 <meta property="article:published_time" content="2026-05-28T16:01:08.000Z">
-<meta property="article:modified_time" content="2026-08-02T14:34:32.605Z">
+<meta property="article:modified_time" content="2026-12-11T02:04:26.878Z">
 <meta property="article:author" content="William Lin">
 <meta property="article:tag" content="CTF">
 <meta property="article:tag" content="Cryptography">
 <meta property="article:tag" content="LLL">
-<meta property="article:tag" content="ZKP">
 <meta property="article:tag" content="LWE">
+<meta property="article:tag" content="ZKP">
 <meta property="article:tag" content="ECB">
 <meta property="article:tag" content="PolynomialRing">
 <meta property="article:tag" content="AIS3">
@@ -190,7 +190,7 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <h2 id="Before-all"><a href="#Before-all" class="headerlink" title="Before all"></a>Before all</h2><p>完整題目可以從: <a target="_blank" rel="noopener" href="https://github.com/William957-web/My-CTF-Challenges/tree/main/AIS3-Pre-Exam/2026/crypto">https://github.com/William957-web/My-CTF-Challenges/tree/main/AIS3-Pre-Exam/2026/crypto</a> 下載  </p>
+    <h2 id="Before-all"><a href="#Before-all" class="headerlink" title="Before all"></a>Before all</h2><p>完整題目可以從: <a target="_blank" rel="noopener" href="https://github.com/whale120tw/My-CTF-Challenges/tree/main/AIS3-Pre-Exam/2026/crypto">https://github.com/whale120tw/My-CTF-Challenges/tree/main/AIS3-Pre-Exam/2026/crypto</a> 下載  </p>
 <p>整體而言這次題目 code base 和解題腳本都偏大，要了解細節建議對照著 Github 看。  </p>
 <p>預期難度(由易到難)<br><code>EasyWEB</code> &lt; <code>EasyJWT</code> &lt; <code>EasyZKP</code> &lt; <code>EasyPAINT</code> &lt; <code>EasyFAULT</code> &lt;&#x3D; <code>EasyRSA</code>  </p>
 <p>🤔 其實這次真的沒有往死裡出，詳情請看接下來的 writeup！  </p>

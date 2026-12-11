@@ -14,10 +14,10 @@
 <meta property="og:description" content="Before allRank 29&#x2F; 台灣第四名時隔一年，這次可以跟大家一起去 HITCON 決賽見識啦 XD（今年只有台灣網內互打）但還是超快樂，大家表現超棒 :fire:，期待和享受決賽叭～喵，這次在剩下 24 hr 才從 YTP 回來打，有點懶的寫 writeup + 好多題目是大家一起解的&#x2F;我只負責算數學，就只寫一題明明應該好多人一起看我卻自己盯著看的 Crypto T">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2025-08-26T00:21:20.000Z">
-<meta property="article:modified_time" content="2026-08-02T14:34:32.597Z">
+<meta property="article:modified_time" content="2026-12-11T02:04:26.872Z">
 <meta property="article:author" content="William Lin">
-<meta property="article:tag" content="CTF">
 <meta property="article:tag" content="HITCON">
+<meta property="article:tag" content="CTF">
 <meta name="twitter:card" content="summary">
     
     
@@ -178,7 +178,7 @@
 
   <div class="content e-content" itemprop="articleBody">
     <h2 id="Before-all"><a href="#Before-all" class="headerlink" title="Before all"></a>Before all</h2><p>Rank 29&#x2F; 台灣第四名<br>時隔一年，這次可以跟大家一起去 HITCON 決賽見識啦 XD（今年只有台灣網內互打）<br>但還是超快樂，大家表現超棒 :fire:，期待和享受決賽叭～<br>喵，<del>這次在剩下 24 hr 才從 YTP 回來打</del>，有點懶的寫 writeup + 好多題目是大家一起解的&#x2F;我只負責算數學，就只寫一題明明應該好多人一起看我卻自己盯著看的 Crypto TwT，其他之後補w<br>賽後兩分鐘 upsolve 可以給我半分ㄇ(x)  </p>
-<h2 id="Simple-Drive"><a href="#Simple-Drive" class="headerlink" title="Simple-Drive"></a>Simple-Drive</h2><p>想載下來看有多混亂的朋友可以看：<a target="_blank" rel="noopener" href="https://github.com/William957-web/Daily/blob/main/simple-drive-3f1b2eb11edc79fcfd977cd2599d8f6d150d1d7d.tar.gz">https://github.com/William957-web/Daily/blob/main/simple-drive-3f1b2eb11edc79fcfd977cd2599d8f6d150d1d7d.tar.gz</a><br>簡言之，就是一個極簡化的 cloud drive，甚至是自己寫半套 http handlers 和 session 管理，然後還自定義一種檔案結構做備份和還原資料的驗證，本質上還是一般的 zip 檔案？！<br>另一點比較特別的事情是，Cookie 和 ECDSA sign nonce 都是由 python random 庫生成，又因為它 http server 是一次啟動的特性（都在同一塊 thread process 跑），所以可以利用一直申請 Cookie 做 PRNG 預測（MT19937 Crack）  </p>
+<h2 id="Simple-Drive"><a href="#Simple-Drive" class="headerlink" title="Simple-Drive"></a>Simple-Drive</h2><p>想載下來看有多混亂的朋友可以看：<a target="_blank" rel="noopener" href="https://github.com/whale120tw/Daily/blob/main/simple-drive-3f1b2eb11edc79fcfd977cd2599d8f6d150d1d7d.tar.gz">https://github.com/whale120tw/Daily/blob/main/simple-drive-3f1b2eb11edc79fcfd977cd2599d8f6d150d1d7d.tar.gz</a><br>簡言之，就是一個極簡化的 cloud drive，甚至是自己寫半套 http handlers 和 session 管理，然後還自定義一種檔案結構做備份和還原資料的驗證，本質上還是一般的 zip 檔案？！<br>另一點比較特別的事情是，Cookie 和 ECDSA sign nonce 都是由 python random 庫生成，又因為它 http server 是一次啟動的特性（都在同一塊 thread process 跑），所以可以利用一直申請 Cookie 做 PRNG 預測（MT19937 Crack）  </p>
 <p><del>值得一提的事情是，因為 Handler 寫爛了所以我還得用 pwntools 發底層 HTTP</del>  </p>
 <p>還有還有，原版的題目可以 LFI 所以出現 REVENGE<br>後面就是，利用 nonce 回推 secret key，簽一塊檔案回去，然後 symlink 指向 &#x2F;flag 再重新備份一次就有 flag ㄌ<br>附上快 300 行的 solve script 給大家笑笑w<br>然後這次不小心大家只有我看和會打這個，自己 debug 真的痛苦 T_T  </p>
 <p>要先  </p>
